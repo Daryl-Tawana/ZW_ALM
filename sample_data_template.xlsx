@@ -1,0 +1,66 @@
+# Zimbabwe ALM Platform - Required Data Structure
+
+## 1. Premium Data Sheet
+Columns needed (exact names or variations):
+- Class (or Business, Line, LOB) - Text: Motor, Agriculture, Engineering, Liability, Accident, Property
+- GWP (or Gross Written Premium, Gross Premium) - Number
+- NWP (or Net Written Premium, Net Premium) - Number  
+- RI (or Reinsurance, Treaty) - Number
+- Gross UPR (or Gross Unearned Premium) - Number
+- Net UPR (or Net Unearned Premium) - Number
+
+Sample Data:
+| Class      | GWP      | NWP      | RI       | Gross UPR | Net UPR  |
+|------------|----------|----------|----------|-----------|----------|
+| Motor      | 8413285  | 4211978  | 4201307  | 2921100   | 1368198  |
+| Agriculture| 32673035 | 29868704 | 2804330  | 20698786  | 20435318 |
+| Engineering| 672099   | 500498   | 171601   | 299362    | 234562   |
+| Liability  | 122341   | 48227    | 74113    | 15146     | 9260     |
+| Accident   | 7952059  | 4552733  | 3399326  | 2530284   | 2111933  |
+| Property   | 1025924  | 234405   | 791520   | 261154    | 63041    |
+
+## 2. Claims Paid Sheet (Optional)
+Columns:
+- ZWL (or Amount, ClaimAmount) - Number
+- USD (or USAmount) - Number  
+- Type (or ClaimType) - Text
+- D.O.L (or DateOfLoss, OccurDate) - Date
+- Reported (or ReportDate) - Date
+- DATE PAID (or PaidDate) - Date
+
+## 3. Outstanding Claims Sheet (Optional)
+Columns:
+- occurDate (or DateOfLoss) - Date
+- Currency (or Curr) - Text: ZWL, USD
+- ClaimAmountInc (or ClaimAmount) - Number
+- GrossInc (or GrossIncurred) - Number
+- NetInc (or NetIncurred) - Number
+
+## 4. Balance Sheet Sheet (Optional)
+Columns:
+- Asset/Liability descriptions and values
+
+## 5. Assets Data (Can be manual input)
+Required for SCR calculations:
+- investmentProperty (or Property, Real Estate) - Number
+- listedEquity (or Equities, Stocks) - Number
+- gold (or Bullion) - Number
+- moneyMarket (or Money Market, Cash Equivalents) - Number
+- cash (or Cash) - Number
+- receivables (or Receivables, Premiums Receivable) - Number
+
+## 6. Own Funds Data (Can be manual input)
+- shareCapital (or Share Capital) - Number
+- retainedEarnings (or Retained Earnings) - Number
+- reconReserve (or Reinsurance Reserve) - Number (can be negative)
+
+## Minimum Required Data:
+1. Premium Data Sheet with at least: Class, GWP, NWP
+2. Some asset values (even estimates)
+3. Some own funds values
+
+## Data Quality Requirements:
+- All numeric fields must contain numbers (not text)
+- Dates must be in valid format
+- No empty rows in the middle of data
+- At least 2-3 business classes for meaningful results
