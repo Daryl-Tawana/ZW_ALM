@@ -177,7 +177,7 @@ hr{border:none;border-top:1px solid var(--brd);margin:11px 0}
 <!-- ═══ MAIN ═══ -->
 <main class="mn">
   <div class="tb">
-    <div class="tb-l"><div class="tb-t" id="pg-t">Import Company Data</div><div class="tb-s" id="pg-s">Upload XLSX files or load AFC demo data</div></div>
+    <div class="tb-l"><div class="tb-t" id="pg-t">Import Company Data</div><div class="tb-s" id="pg-s">Upload XLSX files or load demo data</div></div>
     <div class="tb-r">
       <div class="chip c-bl" id="chip-d"><div class="cdot"></div><span id="chip-d-t">Awaiting data</span></div>
       <div class="chip c-wn" id="chip-scr" style="display:none"><div class="cdot"></div><span id="chip-scr-t"></span></div>
@@ -226,7 +226,7 @@ hr{border:none;border-top:1px solid var(--brd);margin:11px 0}
           </div>
           <div style="display:flex;gap:8px;margin-top:4px">
             <button class="btn bp" onclick="applyManual()">Apply Inputs</button>
-            <button class="btn" style="font-size:11px" onclick="fillDemo()">Fill AFC Defaults</button>
+            <button class="btn" style="font-size:11px" onclick="fillDemo()">Fill Defaults</button>
           </div>
         </div>
       </div>
@@ -678,7 +678,7 @@ const RP=[.22,.61,.17];
 const K={bl:'#388bfd',gr:'#3fb950',or:'#e3b341',rd:'#f85149',pu:'#a5a0f5',gy:'#8b949e',te:'#39d353'};
 const CC={Agriculture:K.bl,Farming:K.bl,Engineering:K.pu,Liability:K.rd,Motor:K.or,Accident:K.gr,Property:K.gy,Fire:K.gy,Other:K.te};
 const PAGES={
-  ingest:['Import Company Data','Upload XLSX files or load AFC demo data to begin'],
+  ingest:['Import Company Data','Upload XLSX files or load demo data to begin'],
   overview:['Executive Overview','ZICARP & IFRS 17 Solvency Assessment'],
   solvency:['Solvency & Capital Requirements','ZICARP risk-based capital — SCR, MCR, Own Funds'],
   provisions:['Technical Provisions','IFRS 17 & ZICARP Valuations'],
@@ -900,7 +900,7 @@ function clearAll(){
 }
 
 // ══════════════════════════════════════════════════════
-// DEMO DATA — AFC Insurance actual Dec 2024 data
+// DEMO DATA — Insurance actual Dec 2024 data
 // ══════════════════════════════════════════════════════
 function loadDemo(){
   clearAll();
@@ -937,13 +937,13 @@ function loadDemo(){
   FP.recoveries={Agriculture:447241,Engineering:0,Liability:1678,Motor:92098,Accident:119222,Property:38465};
   FP.ntl=299186684; FP.amcr=38697750;
 
-  [['AFC_Premium_Data_2024.xlsx',4],['AFC_Claims_Paid_2024.xlsx',4],['AFC_Outstanding_Claims.xlsx',4],['ZICARP_QRT_Dec2024.xlsx',4]].forEach(([nm,t])=>{
+  [['Premium_Data_2024.xlsx',4],['Claims_Paid_2024.xlsx',4],['Outstanding_Claims.xlsx',4],['ZICARP_QRT_Dec2024.xlsx',4]].forEach(([nm,t])=>{
     const d=document.createElement('div');d.className='fi';
     d.innerHTML=`<div class="fib fd2">DM</div><div class="fn">${nm}</div><div class="fm">Demo</div><div class="fs2 fdm">✓ Demo</div>`;
     $('fl').appendChild(d);
   });
   $('nb-f').textContent='4 files';$('fc-lbl').textContent='4 demo files loaded';
-  logIt('✓ AFC Insurance demo data loaded (31 December 2024)','ok');
+  logIt('✓ Demo data loaded (31 December 2024)','ok');
   runEngine();
 }
 
@@ -972,7 +972,7 @@ function applyManual(){
 function runEngine(){
   applyManual();
   const prems=FP.premiums||[];
-  if(!prems.length){logIt('⚠ No premium data — upload files or click Load AFC Demo Data','wn');return}
+  if(!prems.length){logIt('⚠ No premium data — upload files or click Load Demo Data','wn');return}
   setProgress(20);logIt('▶ Running ALM Engine...','in');
 
   // 1. Aggregate premiums
@@ -1511,7 +1511,7 @@ function exportTxt(){
   const sc=ST.mcrR.scrCover,mc=ST.mcrR.mcrCover;
   const lines=[
     '════════════════════════════════════════════════',
-    '  AFC INSURANCE — DYNAMIC ALM SYSTEM',
+    '  DYNAMIC ALM SYSTEM',
     '  Report generated: '+new Date().toLocaleString(),
     '════════════════════════════════════════════════',
     '',
